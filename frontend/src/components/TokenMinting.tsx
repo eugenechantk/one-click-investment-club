@@ -29,8 +29,8 @@ export const TokenMinting = (props: ITokenMintingFCProps) => {
         symbolInput
       );
     const formattedAddress = dropTokenAddress.replace(/['"]+/g, "");
-    await getAppControllers().thirdweb.setClaimCondition();
     setDropTokenAddress(formattedAddress);
+    await getAppControllers().thirdweb.setClaimCondition();
     setLoading(false);
   };
 
@@ -55,7 +55,7 @@ export const TokenMinting = (props: ITokenMintingFCProps) => {
 
   return (
     <>
-      {!dropTokenAddress ? (
+      {dropTokenAddress === "null" ? (
         <>
           <h4>Token minting section</h4>
           <div>

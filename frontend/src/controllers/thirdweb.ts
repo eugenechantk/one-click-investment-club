@@ -47,7 +47,7 @@ export class ThirdWebController {
     symbol_input?: string,
     primary_sale_recipient_input?: string
   ): Promise<string> {
-    if (!this.clubTokenAddress) {
+    if (this.clubTokenAddress === "null") {
       let contractAddress = "";
       try {
         contractAddress = await this.sdk.deployer.deployTokenDrop({

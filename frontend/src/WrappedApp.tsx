@@ -28,10 +28,10 @@ export const WrappedApp = (props: IWrappedAppProps) => {
 
   // Login with Magic Connect
   const magicLogin = async () => {
+    // this is the line where the magic login panel is triggered
+    // when the provider is trying to send a transaction, it will check if there is a signer that can send a transaction
+    // if no, then the magic connect modal will pop up and try to authenticate
     await provider?.send("eth_accounts", []);
-    // getSigner() decides whether the Magic Connect login modal pops up
-    // If getSigner() does not return a signer, then that means no wallet is authenticated, and the login modal will pop up
-    // If getSigner() returns a signer, that means a wallet is connected and no need to show login modal
     const _signer = await provider?.getSigner();
     let _userInfo;
     try {
